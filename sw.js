@@ -1,7 +1,7 @@
 /* Offline support for the existing educational app's static files.
  * No learning records, credential material or arbitrary routes are cached.
  * The release endpoint is intentionally network-only. */
-const BUILD = 15;
+const BUILD = 16;
 const PREFIX = "infrastructure-academy-static-";
 const CACHE = PREFIX + BUILD;
 const scope = new URL(self.registration.scope);
