@@ -28,7 +28,7 @@ const photo=(s,cl="")=>{const i=schools.indexOf(s);return `<div class="photo ${c
 const track=p=>`<div class="progress-track" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><span style="width:${p}%"></span></div>`;
 const title=(a,b)=>`<div class="page-title"><h1>${esc(a)}</h1><p>${esc(b)}</p></div>`;
 const link=(name,url)=>`<a class="reference-card" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><strong>${esc(name)}</strong><span>Open reference ↗</span></a>`;
-const film=s=>`<div class="film"><video controls playsinline preload="metadata" aria-label="${esc(labs[s.lab].name)} animation"><source src="./films/${s.id}.mp4" type="video/mp4"></video><p class="micro">Original silent teaching animation · conceptual model</p></div>`;
+const film=s=>`<div class="film"><video controls playsinline preload="metadata" aria-label="${esc(labs[s.lab].name)} animation"><source src="./${s.id}.mp4" type="video/mp4"></video><p class="micro">Original silent teaching animation · conceptual model</p></div>`;
 const sourceList=s=>`<div class="reference-list">${s.sources.map(r=>link(...r)).join("")}${s.video?link(...s.video):""}</div>`;
 const scKeys=s=>Object.keys(science).filter(k=>k.startsWith(oldId(s.id)+":"));
 function first(s){return lessons.find(l=>l.school===s&&!state.done[l.id])||lessons.find(l=>l.school===s)}
