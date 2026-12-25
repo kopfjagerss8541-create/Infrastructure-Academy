@@ -1,20 +1,20 @@
 /* Offline support for the existing educational app's static files.
  * No learning records, credential material or arbitrary routes are cached.
  * The release endpoint is intentionally network-only. */
-const BUILD = 16;
+const BUILD = 17;
 const PREFIX = "infrastructure-academy-static-";
 const CACHE = PREFIX + BUILD;
 const scope = new URL(self.registration.scope);
 const absolute = path => new URL(path, scope).href;
 const shell = absolute("index.html");
 const resources = [
-  ["index.html", "text/html"], ["legacy.html", "text/html"], ["textbook.html", "text/html"], ["chapters/carver.html", "text/html"], ["chapters/ch12.html", "text/html"], ["chapters/ch11.html", "text/html"], ["chapters/ch10.html", "text/html"], ["chapters/ch01.html", "text/html"], ["chapters/ch02.html", "text/html"], ["chapters/ch03.html", "text/html"], ["chapters/ch04.html", "text/html"], ["chapters/ch05.html", "text/html"], ["chapters/ch06.html", "text/html"], ["chapters/ch07.html", "text/html"], ["chapters/ch08.html", "text/html"], ["chapters/ch09.html", "text/html"],
+  ["index.html", "text/html"], ["legacy.html", "text/html"], ["textbook.html", "text/html"], ["carver.html", "text/html"], ["ch12.html", "text/html"], ["ch11.html", "text/html"], ["ch10.html", "text/html"], ["ch01.html", "text/html"], ["ch02.html", "text/html"], ["ch03.html", "text/html"], ["ch04.html", "text/html"], ["ch05.html", "text/html"], ["ch06.html", "text/html"], ["ch07.html", "text/html"], ["ch08.html", "text/html"], ["ch09.html", "text/html"],
   ...["academy.css", "academy-data.js", "academy-equipment.js", "academy-labs.js", "academy-app.js", "styles.css", "curriculum.js", "equipment.js", "atlas-ui.js", "science.js", "science-ui.js", "navigation.js", "update.js", "professional.js", "app.js", "manifest.webmanifest"].map(path => [
     path + "?v=" + BUILD,
     path.endsWith(".css") ? "text/css" : path.endsWith(".js") ? "javascript" : "json"
   ]),
   ["icon.png", "image/png"], ["icon512.png", "image/png"], ["professional-photo-atlas.png", "image/png"], ["engineering-photos.png", "image/png"],
-  ...["foundations","electricity","oil","water","maritime","rail","telecom","data","ot","manufacturing","health","risk"].map(s=>["films/"+s+".mp4","video/mp4"])
+  ...["foundations","electricity","oil","water","maritime","rail","telecom","data","ot","manufacturing","health","risk"].map(s=>[s+".mp4","video/mp4"])
 ];
 const staticUrls = new Set(resources.map(([path]) => absolute(path)));
 
