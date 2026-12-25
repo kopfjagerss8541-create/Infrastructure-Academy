@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Critical Infrastructure Security, CARVER &amp; Threat-Defense Hub</title>
+<style>
+  :root { --bg:#0b1017; --panel:#121a25; --panel-2:#172130; --border:#253449; --text:#e6edf5; --muted:#93a7c0; --accent:#38bdf8; --amber:#f59e0b; --green:#22c55e; --red:#ef4444; --yellow:#eab308; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:var(--sans); font-size:14px; line-height:1.6; }
+  header { position:sticky; top:0; z-index:40; background:rgba(14,21,32,0.97); border-bottom:1px solid var(--border); padding:12px 18px; }
+  .hi { max-width:1240px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+  .hi h1 { font-size:16px; color:#fff; } .hi p { font-size:11.5px; color:var(--muted); }
+  nav { display:flex; gap:6px; flex-wrap:wrap; }
+  .tab { background:transparent; border:1px solid var(--border); color:#cbd5e1; padding:6px 11px; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer; text-decoration:none; }
+  .tab.active { background:rgba(56,189,248,0.16); border-color:var(--accent); color:#7dd3fc; }
+  main { max-width:1240px; margin:0 auto; padding:18px 18px 80px; }
+  .view { display:none; } .view.active { display:block; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:18px; margin-bottom:16px; }
+  h2 { font-size:18px; color:#fff; margin-bottom:6px; }
+  p.sub { font-size:12.5px; color:var(--muted); margin-bottom:12px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th, td { border-bottom:1px solid var(--border); padding:8px 9px; text-align:left; vertical-align:top; }
+  th { background:#0f1621; color:#9db2cc; font-weight:600; }
+  .tw { overflow-x:auto; }
+  input[type=number] { width:48px; background:#0c121a; color:#fff; border:1px solid var(--border); border-radius:5px; padding:4px; text-align:center; font-family:var(--mono); }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; font-family:var(--mono); }
+  .b-red { background:rgba(239,68,68,0.18); color:#fca5a5; border:1px solid rgba(239,68,68,0.4); }
+  .b-yel { background:rgba(234,179,8,0.18); color:#fde047; border:1px solid rgba(234,179,8,0.4); }
+  .b-grn { background:rgba(34,197,94,0.18); color:#86efac; border:1px solid rgba(34,197,94,0.4); }
+</style>
+</head>
+<body>
+<header>
+  <div class="hi">
+    <div><h1>CI Security, CARVER &amp; Defensive Resilience Hub</h1><p>12-Sector Asset Protection · CARVER Scoring · Defensive Threat-Class Taxonomy · Uploaded PDF Reference Index</p></div>
+    <nav>
+      <a class="tab" href="./index.html">← Academy Home</a>
+      <button class="tab active" onclick="show('carver',this)">CARVER Matrix</button>
+      <button class="tab" onclick="show('threats',this)">12-Sector Threats &amp; Defenses</button>
+      <button class="tab" onclick="show('refs',this)">Uploaded References (10 PDFs)</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <section id="v-carver" class="view active">
+    <div class="card">
+      <h2>Interactive Defensive CARVER Matrix (All 12 Sectors, Max 30)</h2>
+      <p class="sub">Score Criticality, Accessibility, Recuperability, Vulnerability, Effect, and Recognizability (1 = low risk / well-defended, 5 = critical / slow recovery) to prioritize hardening and redundancy investments.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Sector</th><th>Critical Asset / Component</th><th>C</th><th>A</th><th>R</th><th>V</th><th>E</th><th>Rc</th><th>Total</th><th>Priority</th><th>Defensive Hardening Controls</th></tr></thead>
+          <tbody id="carver-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-threats" class="view">
+    <div class="card">
+      <h2>12-Sector Component Threat-Class &amp; Defense Matrix</h2>
+      <p class="sub">Defensive taxonomy categorizing major hazard/threat classes, affected equipment subsystems, detection indicators, and recovery controls for each school.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>School / Sector</th><th>Key Subsystems &amp; Components</th><th>Primary Threat / Hazard Classes</th><th>Defensive Controls &amp; Recovery</th></tr></thead>
+          <tbody id="threat-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-refs" class="view">
+    <div class="card">
+      <h2>Annotated Reference Library (Your 10 Uploaded PDFs + 2024–2025 Standards)</h2>
+      <div class="tw">
+        <table>
+          <thead><tr><th>#</th><th>Reference Document</th><th>Core Frameworks Incorporated</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><strong>21st Century Security and CPTED</strong> (Atlas, 2008)</td><td>ATRiM 11×4 matrix, natural surveillance, territoriality, IESNA G-1-03 lighting (4:1 max ratio)</td></tr>
+            <tr><td>2</td><td><strong>Bridge Security Design Manual</strong> (FHWA-HIF-17-032, 2017)</td><td>TNT equivalency Table 3.1, scaled standoff Z = R/W^(1/3), clearing time, RC/Steel DIF &amp; SIF</td></tr>
+            <tr><td>3</td><td><strong>Critical Infrastructure Threats and Terrorism</strong> (U.S. Army TRADOC, 2006)</td><td>Sector threat categorization, interdependency risk framing</td></tr>
+            <tr><td>4</td><td><strong>CI Security and Resilience</strong> (Gritzalis et al., Springer, 2019)</td><td>Implicative Interdependency Model (IIM), Power–Comm cascade, RAMCAP/LIRA (T×V×C)</td></tr>
+            <tr><td>5</td><td><strong>Deterring Attacks Against the Power Grid</strong> (RAND RR3187, 2020)</td><td>Deterrence cost-imposition matrix (State / Proxy / Nonstate vs. escalation level)</td></tr>
+            <tr><td>6</td><td><strong>DGAP Policy Brief No. 35</strong> (Nov 2023)</td><td>Global CI sector designation frequency across 100/194 nations</td></tr>
+            <tr><td>7</td><td><strong>Disaster Recovery Planning for Comms &amp; CI</strong> (Wrobel, 2009)</td><td>FMEA RPN = S×O×D (&lt;100 / 100–350 / &gt;350), BIA revenue decay curves, 4Ci redundancy</td></tr>
+            <tr><td>8</td><td><strong>Energy Infrastructure Protection &amp; Homeland Security</strong></td><td>Grid, pipeline, refinery, and bulk storage defensive hardening</td></tr>
+            <tr><td>9</td><td><strong>Port Security Management, 2nd Ed.</strong></td><td>Layered maritime access control, berth/crane resilience, cargo screening</td></tr>
+            <tr><td>10</td><td><strong>Protection of Civilian Infrastructure from Acts of Terrorism</strong></td><td>All-hazards layered protection, standoff, detection, and rapid restoration</td></tr>
+            <tr><td>11</td><td><strong>NSM-22 (Apr 30, 2024) &amp; NIST CSF 2.0 (Feb 26, 2024)</strong></td><td>16 CI sectors, Systemically Important Entities (SIEs), 6 Core Functions (GV, ID, PR, DE, RS, RC)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+const C_ROWS = [
+  ["01 Foundations","Primary Ore Crusher & Mill Drive",4,3,4,3,4,4,"Dual-source spares, motor vibration monitoring, ISA 62443 OT segmentation"],
+  ["02 Electricity","EHV Power Transformer (230/69 kV)",5,3,5,4,5,5,"Ballistic/blast barriers, DGA online sensors, strategic spare transformer pool"],
+  ["03 Oil & Gas","High-Pressure Compressor Station",5,3,4,3,5,4,"ESD valves, perimeter standoff, gas-leak detection, physical access control"],
+  ["04 Water","Treatment Clearwell & Booster Pumps",5,3,4,3,5,4,"Dual backup power, tamper locks, continuous residual/pressure telemetry"],
+  ["05 Maritime","Container Gantry Cranes & Berth",4,3,5,3,5,5,"Waterside radar/CCTV, TWIC layered access, hurricane tie-downs"],
+  ["06 Rail & Land","Major River Bridge Pier / Expansion Joint",5,4,5,4,5,5,"Standoff bollards, pier jacketing, FHWA blast/collision inspection cadence"],
+  ["07 Telecom","Primary Fiber Vault & Timing Node",4,3,3,4,4,2,"Diverse conduit routing, BGP/SD-WAN auto-failover, atomic-clock holdover"],
+  ["08 Data Centers","UPS Switchgear & Chiller Plant",4,2,3,3,4,3,"2N/N+1 power redundancy, fuel contracts ≥72 hr, thermal anomaly sensors"],
+  ["09 OT / ICS","Substation RTU / PLC Gateway",5,2,3,4,5,3,"Purdue segmentation, MFA jump hosts, offline immutable gold-copy backups"],
+  ["10 Manufacturing","GOES Core / Turbine Blade Line",4,2,5,3,4,3,"Multi-region supplier qualification, NDT QA gates, strategic raw-alloy stock"],
+  ["11 Healthcare","Essential Electrical Transfer Switch",5,2,3,3,5,3,"NFPA 99/110 testing, ≥96 hr diesel tank, dual municipal water feeds"],
+  ["12 Risk Mgmt","Regional Control Center (EMS/DMS)",5,2,4,4,5,4,"Geo-redundant hot backup control center, tabletop exercises, CSF 2.0 GV policy"]
+];
+const T_ROWS = [
+  ["01 Foundations","Crushers, mills, smelters, alloy stock","Supply disruption, equipment wear, cyber-OT, power loss","Dual-source alloys, PMI/NDT receiving checks, offline PLC backups"],
+  ["02 Electricity","Turbines, transformers, breakers, relays","Physical vandalism, severe weather, IBR instability, cyber-OT","Ballistic walls, N-1 contingency, spare EHV units, black-start drills"],
+  ["03 Oil & Gas","Pipelines, compressors, LNG arms, tanks","Corrosion/rupture, third-party dig-in, pressure surge, cyber","Inline pigging, cathodic protection, ESD valves, SCADA segmentation"],
+  ["04 Water","Intakes, clearwells, pumps, SCADA","Contamination, cavitation, main break, telemetry hijack","CT residual monitoring, NPSH control, manual valve bypass, tamper alarms"],
+  ["05 Maritime","Berths, cranes, gates, navigation aids","Port closure, crane damage, waterside intrusion, GNSS jamming","Radar/CCTV, layered access, backup PNT timing, mutual-aid towing"],
+  ["06 Rail & Land","Bridges, tunnels, signals, CWR rail","Impact/blast, thermal buckling, signal fault, washout","Standoff/bollards, neutral-temp rail, redundant signaling, inspections"],
+  ["07 Telecom","Fiber trunks, central offices, towers","Fiber cut, power loss, BGP hijack, GNSS timing loss","Diverse physical routes, ≥72 hr batteries/gen, RPKI, rubidium holdover"],
+  ["08 Data Centers","Substations, UPS, chillers, racks","Cooling failure, utility outage, fire, cyber intrusion","N+1/2N topologies, VESDA/clean-agent fire, microgrid failover"],
+  ["09 OT / ICS","PLCs, RTUs, HMIs, historians","Ransomware, unauthorized remote access, firmware tamper","ISA/IEC 62443 zones, unidirectional gateways, MFA, offline backups"],
+  ["10 Manufacturing","CNC, furnaces, rolling mills, robotics","Single-source mineral loss, spindle fault, OT malware","OEE tracking, UT/RT weld NDT, safety stock, segmented plant LAN"],
+  ["11 Healthcare","Transfer switches, med gas, chillers","Grid + water dual outage, generator failure, ransomware","NFPA 99/110 weekly/monthly tests, 96 hr fuel, water tankers"],
+  ["12 Risk Mgmt","Control centers, mutual-aid, comms","Cascading cross-sector failure (IIM), delayed recovery","CARVER/FMEA prioritization, BIA RTOs, NSM-22 SIE coordination"]
+];
+function show(id, btn){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('nav button.tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('v-'+id).classList.add('active'); btn.classList.add('active');
+}
+function renderCarver(){
+  document.getElementById('carver-body').innerHTML = C_ROWS.map((r,i)=>{
+    const t = r[2]+r[3]+r[4]+r[5]+r[6]+r[7];
+    const cls = t>=23?'b-red':t>=17?'b-yel':'b-grn';
+    const lbl = t>=23?'HIGH':t>=17?'MED':'LOW';
+    const inp = idx => `<input type="number" min="1" max="5" value="${r[idx]}" onchange="C_ROWS[${i}][${idx}]=Math.max(1,Math.min(5,+this.value||1));renderCarver()">`;
+    return `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${inp(2)}</td><td>${inp(3)}</td><td>${inp(4)}</td><td>${inp(5)}</td><td>${inp(6)}</td><td>${inp(7)}</td><td style="font-family:var(--mono);font-weight:700;">${t}/30</td><td><span class="badge ${cls}">${lbl}</span></td><td style="font-size:12px;color:#cbd5e1;">${r[8]}</td></tr>`;
+  }).join('');
+}
+document.getElementById('threat-body').innerHTML = T_ROWS.map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+renderCarver();
+</script>
+</body>
+</html>
