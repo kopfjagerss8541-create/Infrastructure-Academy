@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Chapter 3: Voltage, Current, Resistance &amp; DC Circuits — Full Textbook Chapter</title>
+<style>
+  :root {
+    --bg: #0b1017; --panel: #121a25; --panel-2: #172130; --border: #253449;
+    --text: #e6edf5; --muted: #93a7c0; --accent: #38bdf8;
+    --accent-soft: rgba(56,189,248,0.14); --amber: #f59e0b;
+    --green: #22c55e; --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 15.5px; line-height: 1.75; }
+  header { position: sticky; top: 0; z-index: 40; background: rgba(14,21,32,0.97); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 12px 20px; }
+  .hi { max-width: 1020px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .hi h1 { font-size: 15.5px; color: #fff; font-weight: 700; }
+  .hi p { font-size: 11.5px; color: var(--muted); }
+  .toc-links { display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px; }
+  .toc-links a { color: #93c5fd; text-decoration: none; padding: 4px 8px; border-radius: 5px; background: var(--panel-2); border: 1px solid var(--border); }
+  main { max-width: 1020px; margin: 0 auto; padding: 24px 20px 100px; }
+  section { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 26px 28px; margin-bottom: 20px; }
+  h2 { font-size: 22px; color: #fff; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  h3 { font-size: 17px; color: #7dd3fc; margin: 20px 0 8px; }
+  h4 { font-size: 14.5px; color: #fcd34d; margin: 12px 0 6px; }
+  p { margin-bottom: 12px; color: #d8e2ee; }
+  ul, ol { margin: 8px 0 14px 24px; color: #cbd5e1; }
+  .eq { background: #0c121a; border-left: 3.5px solid var(--accent); padding: 12px 16px; font-family: var(--mono); font-size: 13.5px; color: #bae6fd; margin: 12px 0; border-radius: 0 6px 6px 0; }
+  .ex { background: #0e1a26; border-left: 3.5px solid var(--green); padding: 14px 18px; margin: 14px 0; border-radius: 0 6px 6px 0; }
+  details { background: #0c121a; border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  summary { cursor: pointer; font-weight: 700; color: #fcd34d; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; font-family: var(--mono); padding: 2px 9px; border-radius: 999px; margin-bottom: 10px; background: var(--accent-soft); border: 1px solid var(--accent); color: #7dd3fc; }
+</style>
+</head>
+<body>
+<header>
+  <div class="hi">
+    <div>
+      <h1>Chapter 3 · Voltage, Current, Resistance &amp; DC Circuits</h1>
+      <p>Aligned with OpenStax Physics, PhET Activity 5623 &amp; DOE Measuring Power and Energy</p>
+    </div>
+    <nav class="toc-links">
+      <a href="#s1">3.1 Charge &amp; V-I-R</a>
+      <a href="#s2">3.2 Ohm &amp; Power</a>
+      <a href="#s3">3.3 Series &amp; Parallel</a>
+      <a href="#s4">3.4 Kirchhoff's Laws</a>
+      <a href="#s5">3.5 Wire Resistance</a>
+      <a href="#s6">3.6 Problems</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section id="s1">
+    <span class="tag">CHAPTER 3 · ELECTRICAL FOUNDATIONS</span>
+    <h2>3.1 Charge, Voltage, Current &amp; Resistance</h2>
+    <p>Think of a water pipe loop: a pump creates pressure, water flows through the pipe, and a narrow valve resists that flow. Electricity works the exact same way:</p>
+    <ul>
+      <li><strong>Charge (Q, coulombs C):</strong> Fundamental property of protons (+) and electrons (−). 1 C ≈ 6.24 × 10¹⁸ electrons.</li>
+      <li><strong>Voltage (V, volts):</strong> Electrical pressure (potential difference) measured <em>between</em> two points.</li>
+      <li><strong>Current (I, amperes A):</strong> Flow rate of charge measured <em>through</em> a wire (1 A = 1 C/s).</li>
+      <li><strong>Resistance (R, ohms Ω):</strong> Opposition to flow that converts electrical energy into heat.</li>
+    </ul>
+  </section>
+
+  <section id="s2">
+    <h2>3.2 Ohm's Law &amp; Electrical Power</h2>
+    <div class="eq">V = I · R      |      P = V · I = I² · R = V² / R      |      Energy (kWh) = Power (kW) × Time (h)</div>
+    <div class="ex">
+      <h4>Worked Example 3.1 — Substation Heater &amp; Transmission Loss</h4>
+      <p>A 240 V DC battery bank powers a 12 Ω resistive load. Current I = 240 / 12 = <strong>20 A</strong>. Power P = 240 × 20 = <strong>4,800 W (4.8 kW)</strong>. Over 5 hours it delivers 4.8 × 5 = <strong>24 kWh</strong> of energy.</p>
+    </div>
+    <p><strong>Why grids step up voltage:</strong> Because heat loss in a wire is <em>I²R</em>, doubling voltage cuts current in half for the same power delivered—dropping line losses to <strong>25%</strong>.</p>
+  </section>
+
+  <section id="s3">
+    <h2>3.3 Series vs. Parallel Circuits</h2>
+    <div class="eq">Series: R_eq = R₁ + R₂ + ...  (same I)      |      Parallel: 1/R_eq = 1/R₁ + 1/R₂ + ...  (same V)</div>
+    <div class="ex">
+      <h4>Worked Example 3.2 — Two Parallel Resistors</h4>
+      <p>A 10 Ω and a 40 Ω resistor sit in parallel across 20 V. 1/R_eq = 1/10 + 1/40 = 5/40 → R_eq = <strong>8 Ω</strong>. Total current I = 20 / 8 = <strong>2.5 A</strong> (2.0 A through the 10 Ω branch + 0.5 A through the 40 Ω branch).</p>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>3.4 Kirchhoff's Laws (Multi-Loop Networks)</h2>
+    <ul>
+      <li><strong>KCL (Current Law):</strong> Total current entering any junction equals total current leaving it (ΣI_in = ΣI_out).</li>
+      <li><strong>KVL (Voltage Law):</strong> The sum of voltage rises and drops around any closed loop equals zero (ΣV = 0).</li>
+    </ul>
+    <p>Try verifying both laws live inside <a href="https://phet.colorado.edu/en/activities/5623" style="color:#7dd3fc;">CU Boulder PhET Activity 5623</a>.</p>
+  </section>
+
+  <section id="s5">
+    <h2>3.5 Wire Resistance &amp; Conductor Sizing</h2>
+    <div class="eq">R = ρ · L / A      (Copper ρ = 1.68×10⁻⁸ Ω·m  |  Aluminum ρ = 2.65×10⁻⁸ Ω·m)</div>
+    <p>Aluminum requires 1.58× the cross-sectional area of copper for equal resistance, yet weighs ~52% less—making ACSR aluminum the standard for overhead transmission lines.</p>
+  </section>
+
+  <section id="s6">
+    <h2>3.6 Practice Problem Set</h2>
+    <details><summary>Problem 1 — A 120 V circuit draws 15 A. Find resistance and power.</summary><p>R = 120/15 = <strong>8 Ω</strong>. P = 120×15 = <strong>1,800 W (1.8 kW)</strong>.</p></details>
+    <details><summary>Problem 2 — Three 30 Ω resistors in parallel. Find R_eq.</summary><p>R_eq = 30 / 3 = <strong>10 Ω</strong>.</p></details>
+    <details><summary>Problem 3 — If transmission current drops by 4×, how do I²R losses change?</summary><p>(1/4)² = <strong>1/16 (6.25% of original loss)</strong>.</p></details>
+  </section>
+</main>
+</body>
+</html>

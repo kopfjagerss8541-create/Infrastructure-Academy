@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Chapter 6: Power Generation, Grid Stability &amp; Black-Start</title>
+<style>
+  :root { --bg:#0b1017; --panel:#121a25; --border:#253449; --text:#e6edf5; --muted:#93a7c0; --accent:#38bdf8; --accent-soft:rgba(56,189,248,0.14); --green:#22c55e; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:var(--sans); font-size:15.5px; line-height:1.75; }
+  header { position:sticky; top:0; background:rgba(14,21,32,0.97); border-bottom:1px solid var(--border); padding:12px 20px; }
+  .hi { max-width:1020px; margin:0 auto; } .hi h1 { font-size:15.5px; color:#fff; } .hi p { font-size:11.5px; color:var(--muted); }
+  main { max-width:1020px; margin:0 auto; padding:24px 20px 100px; }
+  section { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:26px 28px; margin-bottom:20px; }
+  h2 { font-size:22px; color:#fff; margin-bottom:10px; border-bottom:1px solid var(--border); padding-bottom:8px; }
+  p { margin-bottom:12px; color:#d8e2ee; } ul { margin:8px 0 14px 24px; color:#cbd5e1; }
+  .eq { background:#0c121a; border-left:3.5px solid var(--accent); padding:12px 16px; font-family:var(--mono); font-size:13.5px; color:#bae6fd; margin:12px 0; border-radius:0 6px 6px 0; }
+  .ex { background:#0e1a26; border-left:3.5px solid var(--green); padding:14px 18px; margin:14px 0; border-radius:0 6px 6px 0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:13.5px; }
+  th, td { border-bottom:1px solid var(--border); padding:9px 10px; text-align:left; } th { background:#0f1621; color:#9db2cc; }
+  details { background:#0c121a; border:1px solid var(--border); border-radius:8px; padding:12px 16px; margin:10px 0; }
+  summary { cursor:pointer; font-weight:700; color:#fcd34d; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; font-family:var(--mono); padding:2px 9px; border-radius:999px; margin-bottom:10px; background:var(--accent-soft); border:1px solid var(--accent); color:#7dd3fc; }
+</style>
+</head>
+<body>
+<header><div class="hi"><h1>Chapter 6 · Power Generation, Grid Stability &amp; Black-Start</h1><p>Builds directly on Chapter 4 (AC &amp; Transformers) · Aligned with MIT OCW 6.061 &amp; 6.691</p></div></header>
+<main>
+  <section>
+    <span class="tag">CHAPTER 6 · PREREQUISITE: CHAPTER 4</span>
+    <h2>6.1 Generation Technologies &amp; Thermal Efficiency</h2>
+    <table>
+      <thead><tr><th>Technology</th><th>Cycle / Mechanism</th><th>Typical Net Efficiency</th><th>Grid Role</th></tr></thead>
+      <tbody>
+        <tr><td>Combined-Cycle Gas (CCGT)</td><td>Brayton gas + HRSG Rankine steam</td><td>58%–64%</td><td>Flexible dispatch &amp; baseload</td></tr>
+        <tr><td>Nuclear (PWR/BWR)</td><td>Fission heat → Rankine steam</td><td>32%–35%</td><td>High-inertia baseload</td></tr>
+        <tr><td>Hydroelectric</td><td>Hydraulic head → Francis/Kaplan</td><td>85%–92%</td><td>Fast ramp &amp; black-start</td></tr>
+        <tr><td>Wind / Solar PV</td><td>Kinetic / Photovoltaic (IBR)</td><td>— (variable fuel)</td><td>Low-carbon energy (needs inertia/BESS)</td></tr>
+        <tr><td>LFP Battery Storage (BESS)</td><td>Electrochemical LiFePO₄</td><td>85%–90% round-trip</td><td>Frequency response &amp; peak shift</td></tr>
+      </tbody>
+    </table>
+    <div class="eq">Heat Rate (Btu/kWh) = 3,412 / η      |      RoCoF (df/dt) ≈ (ΔP · f₀) / (2 · H · S_base)</div>
+    <div class="ex"><h4>Worked Example 6.1 — CCGT Heat Rate</h4><p>A CCGT plant running at 60% thermal efficiency achieves a heat rate of 3,412 ÷ 0.60 = <strong>5,687 Btu/kWh</strong>.</p></div>
+  </section>
+  <section>
+    <h2>6.2 Frequency Control, N-1 Criterion &amp; Black-Start</h2>
+    <ul>
+      <li><strong>Instantaneous Balance:</strong> Bulk AC grids cannot store electricity on wires—generation must match load every millisecond to hold <strong>60 Hz</strong> (North America).</li>
+      <li><strong>N-1 Reliability:</strong> The loss of any single major transmission line, transformer, or generator must not trigger cascading voltage collapse or uncontrolled blackouts.</li>
+      <li><strong>Black-Start:</strong> After a total blackout, self-starting hydro or diesel-assisted gas turbines energize an islanded transmission corridor to feed station service to large thermal plants.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>6.3 Practice Problem Set</h2>
+    <details><summary>Problem 1 — Calculate the heat rate of a 34% efficient nuclear plant.</summary><p>3,412 ÷ 0.34 = <strong>10,035 Btu/kWh</strong>.</p></details>
+    <details><summary>Problem 2 — Why does losing synchronous rotating mass (replaced by grid-following inverters) raise RoCoF?</summary><p>Total inertia constant <em>H</em> drops in the denominator of RoCoF = ΔP·f₀ / (2·H·S_base), causing frequency to fall faster after a generator trip.</p></details>
+  </section>
+</main>
+</body>
+</html>

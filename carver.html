@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>CARVER Critical Infrastructure Protection &amp; Resilience Matrix</title>
+<style>
+  :root { --bg:#0b1017; --panel:#121a25; --panel-2:#172130; --border:#253449; --text:#e6edf5; --muted:#93a7c0; --accent:#38bdf8; --green:#22c55e; --yellow:#eab308; --red:#ef4444; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:var(--sans); font-size:14px; line-height:1.6; }
+  header { position:sticky; top:0; background:rgba(14,21,32,0.97); border-bottom:1px solid var(--border); padding:12px 20px; }
+  .hi { max-width:1180px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+  .hi h1 { font-size:16px; color:#fff; } .hi p { font-size:11.5px; color:var(--muted); }
+  .back { color:#7dd3fc; text-decoration:none; font-size:12.5px; font-weight:700; padding:5px 10px; border:1px solid var(--border); border-radius:6px; }
+  main { max-width:1180px; margin:0 auto; padding:20px 18px 80px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:18px; margin-bottom:16px; }
+  h2 { font-size:18px; color:#fff; margin-bottom:6px; }
+  p.sub { font-size:12.5px; color:var(--muted); margin-bottom:12px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th, td { border-bottom:1px solid var(--border); padding:8px 8px; text-align:left; vertical-align:middle; }
+  th { background:#0f1621; color:#9db2cc; font-weight:600; }
+  .tw { overflow-x:auto; }
+  input[type=number] { width:50px; background:#0c121a; color:#fff; border:1px solid var(--border); border-radius:5px; padding:4px; text-align:center; font-family:var(--mono); }
+  input[type=text] { background:#0c121a; color:#fff; border:1px solid var(--border); border-radius:5px; padding:6px 8px; width:210px; }
+  .btn { background:#0284c7; color:#fff; border:none; border-radius:6px; padding:7px 12px; font-weight:700; cursor:pointer; font-size:12px; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; font-family:var(--mono); }
+  .b-red { background:rgba(239,68,68,0.18); color:#fca5a5; border:1px solid rgba(239,68,68,0.4); }
+  .b-yel { background:rgba(234,179,8,0.18); color:#fde047; border:1px solid rgba(234,179,8,0.4); }
+  .b-grn { background:rgba(34,197,94,0.18); color:#86efac; border:1px solid rgba(34,197,94,0.4); }
+</style>
+</head>
+<body>
+<header><div class="hi"><div><h1>CARVER Critical Infrastructure Protection Matrix</h1><p>Defensive Vulnerability &amp; Resilience Prioritization · Criticality · Accessibility · Recuperability · Vulnerability · Effect · Recognizability</p></div><a class="back" href="../index.html">← Academy Home</a></div></header>
+<main>
+  <div class="card">
+    <h2>Interactive CARVER Assessment Matrix (1–5 Scale per Factor, Max 30)</h2>
+    <p class="sub">Score each defensive factor from <strong>1 (low risk / strongly resilient)</strong> to <strong>5 (high criticality / exposed / slow recovery)</strong> to prioritize physical hardening, redundancy, and security investments.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      <input id="new-asset" type="text" placeholder="Add infrastructure asset...">
+      <input id="new-sec" type="text" placeholder="Sector (e.g., Electricity)">
+      <button class="btn" onclick="addRow()">+ Add Asset</button>
+    </div>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>Asset / Node</th><th>Sector</th><th>C</th><th>A</th><th>R</th><th>V</th><th>E</th><th>Rc</th><th>Total</th><th>Priority</th><th>Defensive Protection Countermeasure</th></tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card">
+    <h2>CARVER Factor Definitions (Defensive Use)</h2>
+    <table>
+      <thead><tr><th>Factor</th><th>Question Answered</th><th>Defensive Mitigation Focus</th></tr></thead>
+      <tbody>
+        <tr><td><strong>C — Criticality</strong></td><td>How essential is this asset to regional service delivery?</td><td>Build N-1 / N+1 redundancy and spare-part pools</td></tr>
+        <tr><td><strong>A — Accessibility</strong></td><td>How easily can unauthorized actors reach the asset?</td><td>Perimeter fencing, CPTED standoff, layered access control</td></tr>
+        <tr><td><strong>R — Recuperability</strong></td><td>How long does repair or replacement take?</td><td>Pre-staged long-lead spares (e.g., transformers), mobile generators</td></tr>
+        <tr><td><strong>V — Vulnerability</strong></td><td>How susceptible is the asset to physical or cyber disruption?</td><td>Blast hardening, IT/OT segmentation (ISA/IEC 62443), tamper alarms</td></tr>
+        <tr><td><strong>E — Effect</strong></td><td>What cascading impact hits dependent sectors &amp; public?</td><td>Islanding capability, backup power, cross-sector mutual aid</td></tr>
+        <tr><td><strong>Rc — Recognizability</strong></td><td>How easily is the asset visually or digitally identified?</td><td>Screening, reduced public signage, OOB management obfuscation</td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+<script>
+const rows = [
+  {n:"Bulk EHV Power Transformer", s:"Electricity", c:5,a:3,r:5,v:4,e:5,rc:5, d:"Ballistic/blast wall, spare transformer program, perimeter lighting"},
+  {n:"Water Treatment Clearwell & Pump", s:"Water", c:5,a:3,r:4,v:3,e:5,rc:4, d:"Dual-source backup power, tamper locks, continuous residual monitoring"},
+  {n:"Substation RTU / SCADA Gateway", s:"OT / ICS", c:5,a:2,r:3,v:4,e:5,rc:3, d:"Network segmentation, MFA jump hosts, offline immutable configs"},
+  {n:"Primary Fiber Trunk Vault", s:"Telecom", c:4,a:3,r:3,v:4,e:4,rc:2, d:"Diverse physical routing, automatic BGP/SD-WAN failover"},
+  {n:"LNG Marine Offloading Arm", s:"Oil & Gas", c:5,a:3,r:5,v:3,e:5,rc:5, d:"Waterside radar/CCTV, emergency shutdown valves, standoff"}
+];
+function render() {
+  document.getElementById('tbody').innerHTML = rows.map((x,i) => {
+    const t = x.c + x.a + x.r + x.v + x.e + x.rc;
+    const cls = t >= 23 ? 'b-red' : t >= 17 ? 'b-yel' : 'b-grn';
+    const lbl = t >= 23 ? 'HIGH' : t >= 17 ? 'MED' : 'LOW';
+    const inp = k => `<input type="number" min="1" max="5" value="${x[k]}" onchange="rows[${i}].${k}=Math.max(1,Math.min(5,+this.value||1));render()">`;
+    return `<tr><td><strong>${x.n}</strong></td><td>${x.s}</td><td>${inp('c')}</td><td>${inp('a')}</td><td>${inp('r')}</td><td>${inp('v')}</td><td>${inp('e')}</td><td>${inp('rc')}</td><td style="font-family:var(--mono);font-weight:700;">${t}/30</td><td><span class="badge ${cls}">${lbl}</span></td><td style="color:#cbd5e1;font-size:12px;">${x.d}</td></tr>`;
+  }).join('');
+}
+function addRow() {
+  const n = document.getElementById('new-asset').value.trim(); if (!n) return;
+  const s = document.getElementById('new-sec').value.trim() || 'General';
+  rows.push({n, s, c:3,a:3,r:3,v:3,e:3,rc:3, d:"Assign physical/cyber protection & recovery controls"});
+  document.getElementById('new-asset').value = ''; render();
+}
+render();
+</script>
+</body>
+</html>

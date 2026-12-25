@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Chapter 1: Units, Dimensions, Vectors &amp; Basic Forces — Full Textbook Chapter</title>
+<style>
+  :root {
+    --bg: #0b1017; --panel: #121a25; --panel-2: #172130; --border: #253449;
+    --text: #e6edf5; --muted: #93a7c0; --accent: #38bdf8;
+    --accent-soft: rgba(56,189,248,0.14); --amber: #f59e0b;
+    --green: #22c55e; --red: #ef4444;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 15.5px; line-height: 1.75; }
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(14,21,32,0.97); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border); padding: 12px 20px;
+  }
+  .hi { max-width: 1020px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .hi h1 { font-size: 15.5px; color: #fff; font-weight: 700; }
+  .hi p { font-size: 11.5px; color: var(--muted); }
+  .toc-links { display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px; }
+  .toc-links a { color: #93c5fd; text-decoration: none; padding: 4px 8px; border-radius: 5px; background: var(--panel-2); border: 1px solid var(--border); }
+  .toc-links a:hover { border-color: var(--accent); color: #fff; }
+  main { max-width: 1020px; margin: 0 auto; padding: 24px 20px 100px; }
+  section { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 26px 28px; margin-bottom: 20px; }
+  h2 { font-size: 22px; color: #fff; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  h3 { font-size: 17px; color: #7dd3fc; margin: 22px 0 8px; }
+  h4 { font-size: 14.5px; color: #fcd34d; margin: 14px 0 6px; }
+  p { margin-bottom: 12px; color: #d8e2ee; }
+  ul, ol { margin: 8px 0 14px 24px; color: #cbd5e1; }
+  li { margin-bottom: 7px; }
+  .eq {
+    background: #0c121a; border-left: 3.5px solid var(--accent); padding: 12px 16px;
+    font-family: var(--mono); font-size: 13.5px; color: #bae6fd; margin: 12px 0; border-radius: 0 6px 6px 0; overflow-x: auto;
+  }
+  .ex {
+    background: #0e1a26; border-left: 3.5px solid var(--green); padding: 14px 18px;
+    margin: 14px 0; border-radius: 0 6px 6px 0;
+  }
+  .note {
+    background: rgba(245,158,11,0.09); border-left: 3.5px solid var(--amber); padding: 14px 18px;
+    margin: 14px 0; border-radius: 0 6px 6px 0;
+  }
+  .svg-box { background: #0c121a; border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin: 14px 0; }
+  .svg-box svg { width: 100%; height: auto; display: block; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+  th, td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; }
+  th { background: #0f1621; color: #9db2cc; font-weight: 600; }
+  details { background: #0c121a; border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  summary { cursor: pointer; font-weight: 700; color: #fcd34d; font-size: 14px; }
+  details p, details ol { margin-top: 8px; color: #cbd5e1; font-size: 14px; }
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 700; font-family: var(--mono);
+    padding: 2px 9px; border-radius: 999px; margin-bottom: 10px;
+    background: var(--accent-soft); border: 1px solid var(--accent); color: #7dd3fc;
+  }
+  @media (max-width: 680px) { section { padding: 18px 16px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hi">
+    <div>
+      <h1>Chapter 1 · Units, Dimensions, Vectors &amp; Basic Forces</h1>
+      <p>Infrastructure Academy · Complete Foundational Textbook Chapter (Zero Prior Knowledge → Engineering Statics)</p>
+    </div>
+    <nav class="toc-links">
+      <a href="#sec1">1.1 Units</a>
+      <a href="#sec2">1.2 Conversions</a>
+      <a href="#sec3">1.3 Vectors &amp; Trig</a>
+      <a href="#sec4">1.4 Newton's Laws</a>
+      <a href="#sec5">1.5 Equilibrium</a>
+      <a href="#sec6">1.6 Moments</a>
+      <a href="#sec7">1.7 Problem Set</a>
+      <a href="#sec8">1.8 Lab</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- INTRO -->
+  <section id="intro">
+    <span class="tag">FOUNDATIONS TEXTBOOK · CHAPTER 1 OF THE CURRICULUM</span>
+    <h2>How to Read This Chapter</h2>
+    <p>This chapter assumes <strong>zero prior background</strong> in physics, engineering, or calculus. If you can add, subtract, multiply, and divide, you can follow every single line from start to finish. Where trigonometry (sine, cosine, tangent) appears in Section 1.3, it is introduced from a plain right triangle.</p>
+    <p>Why start here? Every single piece of critical infrastructure—bridges, power-line towers, water tanks, wind turbines, pipelines, and cranes—is ultimately governed by two questions: <strong>(1) How big is the push or pull (force)?</strong> and <strong>(2) Is the structure strong enough and balanced enough to stay still?</strong> Before you can answer either question for a bridge or a transformer, you must speak the universal language of <em>units</em>, <em>vectors</em>, and <em>forces</em>.</p>
+    <p><strong>Primary Reference Alignment:</strong> <a href="https://openstax.org/books/college-physics-2e/pages/1-1-physics-an-introduction" style="color:#7dd3fc;">OpenStax College Physics 2e</a> (Chapters 1, 3, 4 &amp; 9) and <a href="https://openstax.org/details/books/university-physics-volume-1" style="color:#7dd3fc;">OpenStax University Physics Vol. 1</a> (Chapters 1, 2, 5 &amp; 12).</p>
+  </section>
+
+  <!-- 1.1 -->
+  <section id="sec1">
+    <h2>1.1 Physical Quantities, Units &amp; the SI System</h2>
+    <p>A measurement has two parts: a <strong>number</strong> and a <strong>unit</strong>. Saying "the pipe pressure is 80" is dangerous—80 psi is normal household water pressure, while 80 megapascals (MPa) would instantly rupture the pipe and throw shrapnel. Units give numbers physical meaning.</p>
+
+    <h3>Base Units vs. Derived Units</h3>
+    <p>Scientists and engineers worldwide agree on the <strong>International System of Units (SI)</strong>. Every mechanical measurement in infrastructure is built from just three core base units (plus amperes for electricity and kelvin for temperature, which we will use in later chapters):</p>
+    <table>
+      <thead><tr><th>Quantity</th><th>SI Base Unit</th><th>Symbol</th><th>Physical Intuition</th></tr></thead>
+      <tbody>
+        <tr><td>Length</td><td>meter</td><td>m</td><td>About 3.28 feet (one long adult stride)</td></tr>
+        <tr><td>Mass</td><td>kilogram</td><td>kg</td><td>Mass of 1 liter of pure water (~2.20 lb on Earth)</td></tr>
+        <tr><td>Time</td><td>second</td><td>s</td><td>One heartbeat at rest</td></tr>
+        <tr><td>Electric Current</td><td>ampere</td><td>A</td><td>Rate of electrical charge flow (used in Ch. 2)</td></tr>
+        <tr><td>Temperature</td><td>kelvin</td><td>K</td><td>Absolute temperature scale (K = °C + 273.15)</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Derived units</strong> combine base units using multiplication and division:</p>
+    <ul>
+      <li><strong>Area:</strong> m × m = m² (square meters)</li>
+      <li><strong>Volume:</strong> m × m × m = m³ (cubic meters; 1 m³ = 1,000 liters)</li>
+      <li><strong>Speed / Velocity:</strong> m/s (meters per second)</li>
+      <li><strong>Acceleration:</strong> m/s² (how fast speed changes each second; Earth's gravity is <strong>g ≈ 9.81 m/s²</strong>)</li>
+      <li><strong>Force (Newton, N):</strong> 1 N = 1 kg·m/s² (roughly the weight of a small apple on Earth)</li>
+      <li><strong>Pressure / Stress (Pascal, Pa):</strong> 1 Pa = 1 N/m² (one Newton spread over one square meter)</li>
+      <li><strong>Energy / Work (Joule, J):</strong> 1 J = 1 N·m</li>
+      <li><strong>Power (Watt, W):</strong> 1 W = 1 J/s</li>
+    </ul>
+
+    <h3>Metric Prefixes You Will See Every Day</h3>
+    <table>
+      <thead><tr><th>Prefix</th><th>Symbol</th><th>Multiplier</th><th>Example in Infrastructure</th></tr></thead>
+      <tbody>
+        <tr><td>giga-</td><td>G</td><td>1,000,000,000 (10⁹)</td><td>1 GW power plant = 1,000 MW</td></tr>
+        <tr><td>mega-</td><td>M</td><td>1,000,000 (10⁶)</td><td>345 MPa steel yield strength</td></tr>
+        <tr><td>kilo-</td><td>k</td><td>1,000 (10³)</td><td>1 kN = 1,000 N; 1 kV = 1,000 V</td></tr>
+        <tr><td>milli-</td><td>m</td><td>0.001 (10⁻³)</td><td>12.7 mm pipeline wall thickness</td></tr>
+        <tr><td>micro-</td><td>μ</td><td>0.000001 (10⁻⁶)</td><td>75 μm ground mineral particle</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <strong>Mass vs. Weight — Do Not Confuse These:</strong> <em>Mass</em> (kg) is how much "stuff" an object contains. <em>Weight</em> (N or lbf) is the downward gravitational <strong>force</strong> pulling on that mass: <strong>W = m × g</strong>. A 1,000 kg transformer has a mass of 1,000 kg everywhere in the universe, but on Earth it weighs 1,000 × 9.81 = <strong>9,810 N</strong> (9.81 kN ≈ 2,205 lbf).
+    </div>
+  </section>
+
+  <!-- 1.2 -->
+  <section id="sec2">
+    <h2>1.2 Unit Conversions &amp; Dimensional Analysis</h2>
+    <p>In the United States, engineering drawings frequently mix U.S. Customary units (feet, inches, pounds, psi) with SI metric units (meters, millimeters, Newtons, MPa). The safest method to convert without ever making a divide-vs-multiply mistake is the <strong>factor-label method</strong>: multiply by a fraction equal to 1 arranged so the old unit cancels out cleanly.</p>
+
+    <div class="eq">1 in = 25.4 mm (exact)  |  1 ft = 0.3048 m  |  1 lb_f = 4.4482 N  |  1 ksi = 1,000 psi = 6.8948 MPa</div>
+
+    <div class="ex">
+      <h4>Worked Example 1.1 — Converting Bridge Girder Depth</h4>
+      <p>A steel I-beam is 36 inches deep. Convert its depth to meters.</p>
+      <p>36 in × (0.0254 m / 1 in) = <strong>0.9144 m</strong> (914.4 mm). Notice how "in" in the numerator cancels "in" in the denominator.</p>
+    </div>
+
+    <div class="ex">
+      <h4>Worked Example 1.2 — Converting Pipe Pressure (psi → MPa)</h4>
+      <p>A municipal water main is tested to 150 psi. Convert to kPa and MPa.</p>
+      <ol>
+        <li>150 psi × (6.8948 kPa / 1 psi) = <strong>1,034.2 kPa</strong>.</li>
+        <li>Divide by 1,000 to convert kPa to MPa: <strong>1.034 MPa</strong>.</li>
+      </ol>
+    </div>
+
+    <h3>Dimensional Consistency Check</h3>
+    <p>Every valid physical equation must have the <em>exact same dimensions</em> on both sides. If someone tells you "Force = mass ÷ speed," check the units: kg·m/s² ≠ kg / (m/s) = kg·s/m. That equation is guaranteed wrong before you even plug in numbers. Always check units first.</p>
+  </section>
+
+  <!-- 1.3 -->
+  <section id="sec3">
+    <h2>1.3 Scalars, Vectors &amp; Right-Triangle Trigonometry</h2>
+    <p>Some quantities only need a size (magnitude). These are <strong>scalars</strong>: mass (50 kg), temperature (25 °C), volume (400 L), or energy (120 kJ). Other quantities have both a <strong>size AND a direction</strong>. These are <strong>vectors</strong>: force (500 N pointing straight down), wind velocity (20 m/s blowing northeast), or displacement (12 m east).</p>
+
+    <p>Why does direction matter? If two people each push a crate with 100 N in the <em>same</em> direction, the total force is 200 N. If they push in <em>opposite</em> directions, the total force is 0 N. If one pushes north and one pushes east, they pull diagonally—neither 200 N nor 0 N.</p>
+
+    <h3>Plain-English Right-Triangle Trigonometry (SOH-CAH-TOA)</h3>
+    <p>Whenever a force pulls at an angle θ (theta), draw a right triangle where the diagonal arrow is the <strong>hypotenuse</strong> (longest side). The horizontal piece is the <strong>adjacent</strong> side (next to θ), and the vertical piece is the <strong>opposite</strong> side (across from θ).</p>
+    <div class="svg-box">
+      <svg viewBox="0 0 560 220">
+        <line x1="80" y1="180" x2="380" y2="180" stroke="#22c55e" stroke-width="4"/>
+        <line x1="380" y1="180" x2="380" y2="50" stroke="#f59e0b" stroke-width="4"/>
+        <line x1="80" y1="180" x2="380" y2="50" stroke="#38bdf8" stroke-width="4"/>
+        <rect x="366" y="166" width="14" height="14" fill="none" stroke="#94a3b8" stroke-width="2"/>
+        <path d="M 135 180 A 55 55 0 0 0 128 159" fill="none" stroke="#fcd34d" stroke-width="2"/>
+        <text x="142" y="168" fill="#fcd34d" font-size="14" font-weight="700">θ</text>
+        <text x="230" y="202" fill="#86efac" font-size="13" text-anchor="middle" font-weight="700">Horizontal: F_x = F · cos(θ)   [Adjacent]</text>
+        <text x="394" y="118" fill="#fcd34d" font-size="13" font-weight="700">Vertical: F_y = F · sin(θ)</text>
+        <text x="394" y="136" fill="#94a3b8" font-size="11.5">[Opposite]</text>
+        <text x="200" y="96" fill="#7dd3fc" font-size="14" font-weight="700" transform="rotate(-23 200 96)">Resultant Force F  [Hypotenuse]</text>
+      </svg>
+    </div>
+
+    <div class="eq">F_x = F · cos(θ)      |      F_y = F · sin(θ)      |      |F| = √(F_x² + F_y²)      |      θ = tan⁻¹(F_y / F_x)</div>
+
+    <div class="ex">
+      <h4>Worked Example 1.3 — Utility Pole Guy Wire</h4>
+      <p>A steel guy wire anchors a utility pole to the ground and carries a tension of <strong>F = 12.0 kN</strong> angled at <strong>θ = 35°</strong> below the horizontal.</p>
+      <ol>
+        <li>Horizontal pull trying to tip the pole sideways: F_x = 12.0 × cos(35°) = 12.0 × 0.8192 = <strong>9.83 kN</strong>.</li>
+        <li>Downward vertical push compressing the pole into the soil: F_y = 12.0 × sin(35°) = 12.0 × 0.5736 = <strong>6.88 kN</strong>.</li>
+        <li>Check with Pythagoras: √(9.83² + 6.88²) = √(96.63 + 47.33) = √143.96 = <strong>12.00 kN</strong> (matches!).</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 1.4 -->
+  <section id="sec4">
+    <h2>1.4 Newton's Three Laws of Motion &amp; Free-Body Diagrams</h2>
+    <p>Sir Isaac Newton summarized how every physical object responds to forces in three simple rules:</p>
+    <ol>
+      <li><strong>First Law (Inertia / Equilibrium):</strong> An object at rest stays at rest—and an object moving straight at constant speed stays moving—unless a <em>net (unbalanced) force</em> acts on it. For stationary infrastructure (buildings, bridges, towers), this means all forces must cancel out to zero: <strong>ΣF = 0</strong>.</li>
+      <li><strong>Second Law (F = m·a):</strong> When forces do <em>not</em> balance, the object accelerates: net force equals mass times acceleration.</li>
+      <li><strong>Third Law (Action–Reaction):</strong> For every force, there is an equal and opposite reaction force. If a 10,000 N transformer sits on a concrete pad, the transformer pushes <em>down</em> on the pad with 10,000 N, and the concrete pad pushes <em>up</em> on the transformer with 10,000 N.</li>
+    </ol>
+
+    <h3>The Free-Body Diagram (FBD)</h3>
+    <p>A <strong>Free-Body Diagram</strong> is the single most important drawing skill in engineering. You mentally "cut" an object free from everything touching it, draw it as a simple box or dot, and draw an arrow for <em>every</em> force acting <strong>on</strong> it (gravity, support pushes, cable pulls, wind). Do not draw forces the object applies to something else—only forces pushing or pulling on the isolated object itself.</p>
+  </section>
+
+  <!-- 1.5 -->
+  <section id="sec5">
+    <h2>1.5 Static Equilibrium in 2D (Keeping Structures Standing)</h2>
+    <p>For any stationary structure in two dimensions, the horizontal forces must balance AND the vertical forces must balance independently:</p>
+    <div class="eq">ΣF_x = 0   (all right pushes = all left pushes)      |      ΣF_y = 0   (all up pushes = all down pushes)</div>
+
+    <div class="ex">
+      <h4>Worked Example 1.4 — Two-Cable Rigging Hoist (Symmetric)</h4>
+      <p>A crew lifts a <strong>2,000 kg</strong> generator using two identical steel slings, each angled at <strong>60°</strong> above horizontal. Find the tension T in each sling.</p>
+      <ol>
+        <li>Generator weight (downward): W = 2,000 × 9.81 = <strong>19,620 N</strong> (19.62 kN).</li>
+        <li>Horizontal balance: T·cos(60°) right − T·cos(60°) left = 0 (automatically balanced).</li>
+        <li>Vertical balance: 2 × T·sin(60°) − 19,620 = 0 → 2 × T × 0.8660 = 19,620.</li>
+        <li>Solve for T: T = 19,620 ÷ 1.732 = <strong>11,328 N (11.33 kN)</strong> per sling.</li>
+      </ol>
+      <p><em>Critical field lesson:</em> Notice that even though there are two slings, each sling carries <strong>more</strong> than half the generator's weight (11.33 kN &gt; 9.81 kN) because part of its pull is wasted sideways! If the angle drops to a shallow 15°, sling tension skyrockets to 37.9 kN—nearly double the entire generator's weight—which is why flat rigging snaps slings.</p>
+    </div>
+  </section>
+
+  <!-- 1.6 -->
+  <section id="sec6">
+    <h2>1.6 Moments (Torque) &amp; Rotational Equilibrium</h2>
+    <p>Forces do not only push objects sideways or up and down—they also try to <strong>twist or tip</strong> them. The turning effect of a force is called a <strong>moment</strong> (or <strong>torque</strong>, symbol <strong>M</strong>), measured in Newton-meters (N·m):</p>
+    <div class="eq">M = F × d_⊥   (force × perpendicular lever arm distance)      |      ΣM = 0  (no tipping)</div>
+
+    <div class="ex">
+      <h4>Worked Example 1.5 — Simply Supported Bridge Beam Reactions</h4>
+      <p>A 10 m long steel bridge beam rests on two supports: pin A (at x = 0 m) and roller B (at x = 10 m). A heavy truck axle places a single downward load of <strong>F = 100 kN</strong> at <strong>x = 3 m</strong> from support A. Ignore beam weight and find upward support forces R_A and R_B.</p>
+      <ol>
+        <li>Take moments about support A (so R_A has lever arm 0 and drops out):<br>ΣM_A = 0 → (R_B × 10 m) − (100 kN × 3 m) = 0 → 10·R_B = 300 → <strong>R_B = 30 kN</strong>.</li>
+        <li>Apply vertical force balance ΣF_y = 0:<br>R_A + R_B − 100 = 0 → R_A + 30 = 100 → <strong>R_A = 70 kN</strong>.</li>
+        <li>Physical sanity check: The truck is much closer to support A (3 m away vs. 7 m from B), so A carries 70% of the load and B carries 30%.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 1.7 -->
+  <section id="sec7">
+    <h2>1.7 Chapter 1 Practice Problem Set (with Full Worked Solutions)</h2>
+    <details>
+      <summary>Problem 1 (Weight) — Calculate downward weight of a 3,500 kg pump skid on Earth.</summary>
+      <p>W = m·g = 3,500 kg × 9.81 m/s² = <strong>34,335 N (34.34 kN)</strong>.</p>
+    </details>
+    <details>
+      <summary>Problem 2 (Conversion) — Convert a 250 mm diameter water pipe to inches.</summary>
+      <p>250 mm ÷ 25.4 mm/in = <strong>9.84 inches</strong> (nominal 10-inch pipe class).</p>
+    </details>
+    <details>
+      <summary>Problem 3 (Vectors) — A crane cable pulls at 45 kN at 50° above horizontal. Find F_x and F_y.</summary>
+      <p>F_x = 45 × cos(50°) = <strong>28.93 kN</strong>. F_y = 45 × sin(50°) = <strong>34.47 kN</strong>.</p>
+    </details>
+    <details>
+      <summary>Problem 4 (Vector Addition) — Combine F_x = +15 kN and F_y = +20 kN into magnitude and angle.</summary>
+      <p>|F| = √(15² + 20²) = √625 = <strong>25 kN</strong>. θ = tan⁻¹(20/15) = <strong>53.1°</strong> above horizontal.</p>
+    </details>
+    <details>
+      <summary>Problem 5 (Rigging Safety) — Recompute Example 1.4 if the two slings are at a shallow 15° angle.</summary>
+      <p>2·T·sin(15°) = 19,620 N → 2·T·(0.2588) = 19,620 → T = <strong>37,906 N (37.9 kN) per sling</strong>.</p>
+    </details>
+    <details>
+      <summary>Problem 6 (Moments) — A 12 m beam carries 80 kN at its exact center (x = 6 m). Find R_A and R_B.</summary>
+      <p>By symmetry, R_A = R_B = 80 ÷ 2 = <strong>40 kN</strong> each.</p>
+    </details>
+  </section>
+
+  <!-- 1.8 -->
+  <section id="sec8">
+    <h2>1.8 Hands-On Lab 1: Home / Shop Force &amp; Vector Verification</h2>
+    <p>You can verify vector equilibrium with zero expensive lab gear:</p>
+    <ol>
+      <li>Hang a known weight (e.g., a 1 L water bottle ≈ 1.0 kg ≈ 9.81 N) from the center of a length of twine tied between two hooks.</li>
+      <li>Measure the angle θ of the twine from horizontal using a protractor or phone level app at a steep angle (~60°) and again at a shallow angle (~20°).</li>
+      <li>Insert a luggage scale inline with one side of the twine. Compare the measured tension against your theoretical prediction <strong>T = W ÷ [2·sin(θ)]</strong>. You will observe tension climb sharply as the angle flattens.</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>

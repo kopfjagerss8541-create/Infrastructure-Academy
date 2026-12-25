@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Chapter 5: Chemistry, Thermodynamics &amp; Critical Minerals</title>
+<style>
+  :root {
+    --bg: #0b1017; --panel: #121a25; --panel-2: #172130; --border: #253449;
+    --text: #e6edf5; --muted: #93a7c0; --accent: #38bdf8;
+    --accent-soft: rgba(56,189,248,0.14); --amber: #f59e0b;
+    --green: #22c55e; --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 15.5px; line-height: 1.75; }
+  header { position: sticky; top: 0; z-index: 40; background: rgba(14,21,32,0.97); border-bottom: 1px solid var(--border); padding: 12px 20px; }
+  .hi { max-width: 1020px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .hi h1 { font-size: 15.5px; color: #fff; } .hi p { font-size: 11.5px; color: var(--muted); }
+  main { max-width: 1020px; margin: 0 auto; padding: 24px 20px 100px; }
+  section { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 26px 28px; margin-bottom: 20px; }
+  h2 { font-size: 22px; color: #fff; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  h3 { font-size: 17px; color: #7dd3fc; margin: 18px 0 6px; }
+  p { margin-bottom: 12px; color: #d8e2ee; }
+  ul, ol { margin: 8px 0 14px 24px; color: #cbd5e1; }
+  .eq { background: #0c121a; border-left: 3.5px solid var(--accent); padding: 12px 16px; font-family: var(--mono); font-size: 13.5px; color: #bae6fd; margin: 12px 0; border-radius: 0 6px 6px 0; }
+  .ex { background: #0e1a26; border-left: 3.5px solid var(--green); padding: 14px 18px; margin: 14px 0; border-radius: 0 6px 6px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+  th, td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; }
+  th { background: #0f1621; color: #9db2cc; }
+  details { background: #0c121a; border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  summary { cursor: pointer; font-weight: 700; color: #fcd34d; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; font-family: var(--mono); padding: 2px 9px; border-radius: 999px; margin-bottom: 10px; background: var(--accent-soft); border: 1px solid var(--accent); color: #7dd3fc; }
+</style>
+</head>
+<body>
+<header><div class="hi"><div><h1>Chapter 5 · Chemistry, Thermodynamics &amp; Critical Minerals</h1><p>Aligned with OpenStax Chemistry 2e &amp; USGS 2025 List of Critical Minerals (90 FR 50494)</p></div></div></header>
+<main>
+  <section>
+    <span class="tag">CHAPTER 5 · CHEMISTRY &amp; CRITICAL MINERALS</span>
+    <h2>5.1 Gibbs Free Energy &amp; Turning Ore into Metal</h2>
+    <p>Every metal used in infrastructure starts chemically bound to oxygen or sulfur inside rock. Separating it requires energy governed by the second law of thermodynamics:</p>
+    <div class="eq">ΔG = ΔH − T·ΔS      |      ΔG° = −n · F · E°_cell   (F = 96,485 C/mol)</div>
+    <p>Carbon strips oxygen from iron ore (Fe₂O₃) easily inside a 1,500 °C blast furnace, whereas aluminum oxide (Al₂O₃) binds too tightly for carbon and requires electricity via the Hall–Héroult process (~13–14 kWh/kg Al).</p>
+  </section>
+  <section>
+    <h2>5.2 Fe–C Steel Microstructures</h2>
+    <table>
+      <thead><tr><th>Phase</th><th>Carbon / Cooling</th><th>Key Property</th><th>Infrastructure Use</th></tr></thead>
+      <tbody>
+        <tr><td>Ferrite (α-Fe)</td><td>Low C, slow cool</td><td>Soft, ferromagnetic</td><td>Transformer core laminations</td></tr>
+        <tr><td>Pearlite (α+Fe₃C)</td><td>Air cool</td><td>Balanced strength/wear</td><td>Rails, A992 structural beams</td></tr>
+        <tr><td>Martensite</td><td>Rapid quench + temper</td><td>Very hard, high strength</td><td>A490 bolts, rock drill bits</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section>
+    <h2>5.3 Primary vs. Byproduct Critical Minerals &amp; HHI</h2>
+    <p>Per USGS <strong>90 FR 50494</strong> (Nov 7, 2025), 60 minerals are designated critical (including 15 rare earths). Byproduct minerals depend entirely on host-metal production: gallium (bauxite/zinc), germanium (zinc/coal fly ash), cobalt (nickel/copper), and tellurium (copper).</p>
+    <div class="eq">HHI = Σ s_i²      (&lt;1,500 Competitive · 1,500–2,500 Moderate · &gt;2,500 Concentrated)</div>
+    <div class="ex">
+      <h4>Worked Example 5.1 — Refining Concentration</h4>
+      <p>If one nation refines 75% and five others refine 5% each: HHI = 75² + 5×(5²) = 5,625 + 125 = <strong>5,750</strong> (severe concentration).</p>
+    </div>
+  </section>
+  <section>
+    <h2>5.4 Practice Problem Set</h2>
+    <details><summary>Problem 1 — Why does aluminum require far more energy per kg to produce than blast-furnace steel?</summary><p>Al₂O₃ is thermodynamically much more stable than Fe₂O₃, requiring continuous electrolytic reduction (~13–14 kWh/kg) rather than carbon smelting.</p></details>
+    <details><summary>Problem 2 — Calculate HHI for 4 nations holding equal 25% market shares.</summary><p>HHI = 4 × (25²) = 4 × 625 = <strong>2,500</strong> (moderate/boundary concentration).</p></details>
+  </section>
+</main>
+</body>
+</html>

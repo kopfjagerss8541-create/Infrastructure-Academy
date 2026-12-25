@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Chapter 2: Stress, Strain, Materials &amp; Structural Failure — Full Textbook Chapter</title>
+<style>
+  :root {
+    --bg: #0b1017; --panel: #121a25; --panel-2: #172130; --border: #253449;
+    --text: #e6edf5; --muted: #93a7c0; --accent: #38bdf8;
+    --accent-soft: rgba(56,189,248,0.14); --amber: #f59e0b;
+    --green: #22c55e; --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 15.5px; line-height: 1.75; }
+  header { position: sticky; top: 0; z-index: 40; background: rgba(14,21,32,0.97); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 12px 20px; }
+  .hi { max-width: 1020px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .hi h1 { font-size: 15.5px; color: #fff; font-weight: 700; }
+  .hi p { font-size: 11.5px; color: var(--muted); }
+  .toc-links { display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px; }
+  .toc-links a { color: #93c5fd; text-decoration: none; padding: 4px 8px; border-radius: 5px; background: var(--panel-2); border: 1px solid var(--border); }
+  main { max-width: 1020px; margin: 0 auto; padding: 24px 20px 100px; }
+  section { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 26px 28px; margin-bottom: 20px; }
+  h2 { font-size: 22px; color: #fff; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  h3 { font-size: 17px; color: #7dd3fc; margin: 20px 0 8px; }
+  h4 { font-size: 14.5px; color: #fcd34d; margin: 12px 0 6px; }
+  p { margin-bottom: 12px; color: #d8e2ee; }
+  ul, ol { margin: 8px 0 14px 24px; color: #cbd5e1; }
+  li { margin-bottom: 6px; }
+  .eq { background: #0c121a; border-left: 3.5px solid var(--accent); padding: 12px 16px; font-family: var(--mono); font-size: 13.5px; color: #bae6fd; margin: 12px 0; border-radius: 0 6px 6px 0; }
+  .ex { background: #0e1a26; border-left: 3.5px solid var(--green); padding: 14px 18px; margin: 14px 0; border-radius: 0 6px 6px 0; }
+  .svg-box { background: #0c121a; border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin: 14px 0; }
+  .svg-box svg { width: 100%; height: auto; display: block; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+  th, td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; }
+  th { background: #0f1621; color: #9db2cc; }
+  details { background: #0c121a; border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  summary { cursor: pointer; font-weight: 700; color: #fcd34d; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; font-family: var(--mono); padding: 2px 9px; border-radius: 999px; margin-bottom: 10px; background: var(--accent-soft); border: 1px solid var(--accent); color: #7dd3fc; }
+</style>
+</head>
+<body>
+<header>
+  <div class="hi">
+    <div>
+      <h1>Chapter 2 · Stress, Strain, Materials &amp; Structural Failure</h1>
+      <p>Builds directly on Chapter 1 (Forces &amp; Units) · Elastic Behavior → Yield → 3D Von Mises &amp; Fracture</p>
+    </div>
+    <nav class="toc-links">
+      <a href="#s1">2.1 Stress</a>
+      <a href="#s2">2.2 Strain &amp; Curve</a>
+      <a href="#s3">2.3 Factor of Safety</a>
+      <a href="#s4">2.4 Thermal Stress</a>
+      <a href="#s5">2.5 3D Von Mises</a>
+      <a href="#s6">2.6 Problems</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section id="s1">
+    <span class="tag">CHAPTER 2 · PREREQUISITE: CHAPTER 1</span>
+    <h2>2.1 Normal Stress &amp; Shear Stress</h2>
+    <p>In Chapter 1 you learned how to calculate forces (in Newtons, N). Now ask: <em>does a 50,000 N pull snap a wire or barely tickle it?</em> It depends on the thickness of the wire. <strong>Stress (σ)</strong> measures how tightly force is concentrated over a cross-sectional area:</p>
+    <div class="eq">Normal Stress: σ = F / A   (1 Pa = 1 N/m²  |  1 MPa = 1 N/mm²)      |      Shear Stress: τ = V / A</div>
+    <ul>
+      <li><strong>Tension (+):</strong> Pulling a rod or cable apart (bridge suspension cables, guy wires).</li>
+      <li><strong>Compression (−):</strong> Pushing a column or pier together (concrete bridge piers, building columns).</li>
+      <li><strong>Shear (τ):</strong> Sliding force trying to slice a bolt or rivet sideways.</li>
+    </ul>
+    <div class="ex">
+      <h4>Worked Example 2.1 — Anchor Bolt Stress</h4>
+      <p>A 20 mm diameter steel rod (A = π·r² = π × 10² = 314.2 mm²) carries a 65 kN (65,000 N) tensile load. Find axial stress σ.</p>
+      <p>σ = 65,000 N ÷ 314.2 mm² = <strong>206.9 MPa</strong>.</p>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>2.2 Strain, Hooke's Law &amp; the Stress–Strain Curve</h2>
+    <p>Every solid material stretches slightly under tension and compresses slightly under compression. <strong>Strain (ε)</strong> is the fractional change in length—dimensionless (m/m or %):</p>
+    <div class="eq">ε = ΔL / L₀      |      Hooke's Law: σ = E · ε      (Steel E ≈ 200 GPa  |  Aluminum E ≈ 69 GPa  |  Concrete E ≈ 25–30 GPa)</div>
+    <div class="svg-box">
+      <svg viewBox="0 0 580 220">
+        <line x1="60" y1="185" x2="540" y2="185" stroke="#475569" stroke-width="2"/>
+        <line x1="60" y1="25" x2="60" y2="185" stroke="#475569" stroke-width="2"/>
+        <path d="M 60 185 L 150 75 L 210 78 Q 300 40 390 48 Q 450 56 490 95" fill="none" stroke="#38bdf8" stroke-width="3.5"/>
+        <circle cx="150" cy="75" r="5" fill="#fcd34d"/>
+        <circle cx="385" cy="48" r="5" fill="#22c55e"/>
+        <circle cx="490" cy="95" r="5" fill="#ef4444"/>
+        <text x="160" y="68" fill="#fcd34d" font-size="12" font-weight="700">Yield Strength (f_y)</text>
+        <text x="345" y="34" fill="#86efac" font-size="12" font-weight="700">Ultimate Strength (f_u)</text>
+        <text x="455" y="116" fill="#fca5a5" font-size="12" font-weight="700">Fracture</text>
+        <text x="290" y="210" fill="#94a3b8" font-size="12" text-anchor="middle">Strain (ε) →</text>
+        <text x="22" y="110" fill="#94a3b8" font-size="12" transform="rotate(-90 22 110)" text-anchor="middle">Stress (σ) →</text>
+      </svg>
+    </div>
+    <table>
+      <thead><tr><th>Material</th><th>Yield f_y (MPa)</th><th>Ultimate f_u (MPa)</th><th>Modulus E (GPa)</th><th>Typical Use</th></tr></thead>
+      <tbody>
+        <tr><td>ASTM A992 Structural Steel</td><td>345</td><td>450</td><td>200</td><td>Bridge girders, building frames</td></tr>
+        <tr><td>API 5L X65 Pipeline Steel</td><td>448</td><td>531</td><td>200</td><td>High-pressure oil &amp; gas transmission</td></tr>
+        <tr><td>6061-T6 Aluminum</td><td>276</td><td>310</td><td>69</td><td>Lightweight frames, enclosures</td></tr>
+        <tr><td>Structural Concrete</td><td>— (brittle)</td><td>28–40 (comp.)</td><td>25–30</td><td>Bridge piers, foundations, dams</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="s3">
+    <h2>2.3 Factor of Safety (FS) &amp; Allowable Stress</h2>
+    <p>Engineers never load a structure right up to its yield point. Unexpected gusts, manufacturing flaws, and corrosion require a buffer called the <strong>Factor of Safety (FS)</strong>:</p>
+    <div class="eq">Factor of Safety:  FS = f_y / σ_actual      |      Allowable Stress:  σ_allow = f_y / FS</div>
+    <p>In Example 2.1, σ = 206.9 MPa in an A992 rod (f_y = 345 MPa): FS = 345 ÷ 206.9 = <strong>1.67</strong>.</p>
+  </section>
+
+  <section id="s4">
+    <h2>2.4 Thermal Expansion &amp; Restrained Thermal Stress</h2>
+    <p>Metals expand when heated (ΔL = α · L · ΔT). If a rail or pipeline is bolted down so it cannot move, temperature rise converts directly into compressive stress:</p>
+    <div class="eq">σ_thermal = −E · α · ΔT      (Steel α ≈ 12 × 10⁻⁶ /°C)</div>
+    <div class="ex">
+      <h4>Worked Example 2.2 — Sun-Heated Railroad Rail</h4>
+      <p>A continuous welded rail (E = 200 GPa, α = 12×10⁻⁶ /°C) is locked in place and heats up by ΔT = 35 °C. σ_thermal = −200,000 × 12×10⁻⁶ × 35 = <strong>−84 MPa</strong> (compression). Without proper neutral-temperature installation, rails buckle sideways ("sun kinks").</p>
+    </div>
+  </section>
+
+  <section id="s5">
+    <h2>2.5 Graduate Synthesis: 3D Principal Stresses &amp; Von Mises</h2>
+    <p>When a pressurized pipe or turbine shaft is pushed along three axes at once (σ₁, σ₂, σ₃), ductile steel yields when the <strong>Von Mises equivalent stress</strong> reaches f_y:</p>
+    <div class="eq">σ_vm = √[ ½ · ((σ₁ − σ₂)² + (σ₂ − σ₃)² + (σ₃ − σ₁)²) ]</div>
+    <p>Notice that equal hydrostatic pressure from all sides (σ₁ = σ₂ = σ₃) gives σ_vm = 0—uniform squeezing does not cause ductile shear slip.</p>
+  </section>
+
+  <section id="s6">
+    <h2>2.6 Practice Problem Set</h2>
+    <details><summary>Problem 1 — A 400 mm² cable carries 80 kN. Compute stress (MPa).</summary><p>σ = 80,000 / 400 = <strong>200 MPa</strong>.</p></details>
+    <details><summary>Problem 2 — How much does a 10 m steel rod stretch under 200 MPa? (E = 200 GPa)</summary><p>ε = σ/E = 200 / 200,000 = 0.001. ΔL = 0.001 × 10 m = <strong>0.010 m (10 mm)</strong>.</p></details>
+    <details><summary>Problem 3 — Compute FS for an API 5L X65 pipe (f_y = 448 MPa) at σ_vm = 235 MPa.</summary><p>FS = 448 / 235 = <strong>1.91</strong>.</p></details>
+  </section>
+</main>
+</body>
+</html>

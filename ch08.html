@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Chapter 8: Bridge Blast Engineering, Ports &amp; CPTED</title>
+<style>
+  :root { --bg:#0b1017; --panel:#121a25; --border:#253449; --text:#e6edf5; --muted:#93a7c0; --accent:#38bdf8; --accent-soft:rgba(56,189,248,0.14); --green:#22c55e; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:var(--sans); font-size:15.5px; line-height:1.75; }
+  header { position:sticky; top:0; background:rgba(14,21,32,0.97); border-bottom:1px solid var(--border); padding:12px 20px; }
+  .hi { max-width:1020px; margin:0 auto; } .hi h1 { font-size:15.5px; color:#fff; } .hi p { font-size:11.5px; color:var(--muted); }
+  main { max-width:1020px; margin:0 auto; padding:24px 20px 100px; }
+  section { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:26px 28px; margin-bottom:20px; }
+  h2 { font-size:22px; color:#fff; margin-bottom:10px; border-bottom:1px solid var(--border); padding-bottom:8px; }
+  p { margin-bottom:12px; color:#d8e2ee; } ul { margin:8px 0 14px 24px; color:#cbd5e1; }
+  .eq { background:#0c121a; border-left:3.5px solid var(--accent); padding:12px 16px; font-family:var(--mono); font-size:13.5px; color:#bae6fd; margin:12px 0; border-radius:0 6px 6px 0; }
+  .ex { background:#0e1a26; border-left:3.5px solid var(--green); padding:14px 18px; margin:14px 0; border-radius:0 6px 6px 0; }
+  details { background:#0c121a; border:1px solid var(--border); border-radius:8px; padding:12px 16px; margin:10px 0; }
+  summary { cursor:pointer; font-weight:700; color:#fcd34d; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; font-family:var(--mono); padding:2px 9px; border-radius:999px; margin-bottom:10px; background:var(--accent-soft); border:1px solid var(--accent); color:#7dd3fc; }
+</style>
+</head>
+<body>
+<header><div class="hi"><h1>Chapter 8 · Bridge Blast Engineering, Ports &amp; CPTED</h1><p>Grounded in FHWA-HIF-17-032, Atlas CPTED (2008), IESNA G-1-03 &amp; UFC 4-010-01</p></div></header>
+<main>
+  <section>
+    <span class="tag">CHAPTER 8 · PHYSICAL SECURITY &amp; BLAST DESIGN</span>
+    <h2>8.1 Blast Loading Fundamentals (FHWA-HIF-17-032)</h2>
+    <p>An explosion releases energy in milliseconds, producing a shock front whose pressure decays sharply with distance. Engineers normalize different explosives to TNT and compute <strong>Hopkinson–Cranz scaled standoff</strong>:</p>
+    <div class="eq">W = (Q_EXP / Q_TNT) · W_EXP      |      Z = R / W^(1/3)      |      t_c = 3S / U</div>
+    <div class="ex"><h4>Worked Example 8.1 — ANFO Scaled Standoff</h4><p>500 lb of ANFO (pressure eq. 0.82) equals <strong>410 lb TNT</strong>. At R = 40 ft standoff, Z = 40 ÷ 410^(1/3) = <strong>5.38 ft/lb^(1/3)</strong>. Under rapid blast strain rates, apply SIF = 1.1 and Dynamic Increase Factors (DIF) from Tables 3.2 (RC) &amp; 3.4 (Steel).</p></div>
+  </section>
+  <section>
+    <h2>8.2 CPTED, ATRiM &amp; IESNA G-1-03 Lighting</h2>
+    <p>Crime Prevention Through Environmental Design pairs natural surveillance, territoriality, and access control with balanced security lighting. <strong>IESNA G-1-03</strong> caps the average-to-minimum uniformity ratio at <strong>4:1</strong> so deep shadows do not blind human eyes or CCTV cameras.</p>
+    <p>The <strong>ATRiM Matrix</strong> evaluates 11 CPTED/resilience principles against 4 threat classes: Arsons (A1–A11), Bombings (B1–B11), Product Contamination (P1–P11), and WMD (W1–W11).</p>
+  </section>
+  <section>
+    <h2>8.3 Practice Problem Set</h2>
+    <details><summary>Problem 1 — A perimeter fence averages 2.0 fc with a dark corner of 0.25 fc. Does it pass IESNA 4:1 uniformity?</summary><p>Ratio = 2.0 ÷ 0.25 = <strong>8:1 → FAIL</strong> (exceeds 4:1 max).</p></details>
+    <details><summary>Problem 2 — Why do structural steel and concrete gain apparent strength (DIF &gt; 1.0) during blast loading?</summary><p>At millisecond strain rates, dislocations and microcracks have less time to propagate before peak stress passes.</p></details>
+  </section>
+</main>
+</body>
+</html>
