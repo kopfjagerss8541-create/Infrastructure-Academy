@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>Labeled Engineering Cutaways | Infrastructure Academy</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:#0f172a; color:#f1f5f9; }
+  header { background:#111c33; border-bottom:1px solid #334155; padding:14px 18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; position:sticky; top:0; z-index:20; }
+  .brand h1 { margin:0; font-size:18px; color:#f8fafc; }
+  .brand p { margin:2px 0 0; font-size:12px; color:#94a3b8; }
+  .nav-links { display:flex; gap:8px; flex-wrap:wrap; }
+  .nav-links a { color:#e2e8f0; text-decoration:none; font-size:12px; font-weight:600; padding:6px 12px; border:1px solid #334155; border-radius:6px; background:#1e293b; }
+  .nav-links a:hover { border-color:#38bdf8; color:#38bdf8; }
+  main { max-width:1400px; margin:0 auto; padding:18px; }
+  .toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:16px; }
+  .search { flex:1; min-width:220px; max-width:420px; padding:9px 12px; border-radius:8px; border:1px solid #334155; background:#1e293b; color:#f8fafc; font-size:13px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { padding:6px 11px; border-radius:999px; border:1px solid #334155; background:#1e293b; color:#cbd5e1; font-size:12px; cursor:pointer; }
+  .chip.active { background:#0284c7; border-color:#38bdf8; color:#fff; font-weight:700; }
+  .progress { background:#1e293b; border:1px solid #334155; border-radius:8px; padding:10px 14px; margin-bottom:18px; display:flex; align-items:center; gap:14px; font-size:12.5px; color:#cbd5e1; }
+  .bar { flex:1; height:8px; background:#0f172a; border-radius:999px; overflow:hidden; }
+  .bar > div { height:100%; background:#38bdf8; width:14.6%; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:16px; }
+  .card { background:#1e293b; border:1px solid #334155; border-radius:10px; overflow:hidden; display:flex; flex-direction:column; cursor:pointer; transition:border-color .15s,transform .15s; }
+  .card:hover { border-color:#38bdf8; transform:translateY(-2px); }
+  .card img { width:100%; aspect-ratio:16/9; object-fit:cover; background:#fff; display:block; }
+  .card-body { padding:12px 14px; }
+  .badge { display:inline-block; font-size:10.5px; font-weight:700; color:#38bdf8; background:#0f172a; border:1px solid #1e3a5f; padding:2px 8px; border-radius:999px; margin-bottom:6px; }
+  .card-body h3 { margin:0 0 4px; font-size:14.5px; color:#f8fafc; }
+  .card-body p { margin:0; font-size:12px; color:#94a3b8; line-height:1.4; }
+  dialog#lightbox { border:none; border-radius:10px; padding:0; max-width:95vw; max-height:94vh; background:#0f172a; color:#f8fafc; box-shadow:0 20px 60px rgba(0,0,0,.7); }
+  dialog#lightbox::backdrop { background:rgba(2,6,23,.85); }
+  .lb-head { display:flex; justify-content:space-between; align-items:center; padding:10px 16px; border-bottom:1px solid #334155; }
+  .lb-head button { background:#1e293b; color:#f8fafc; border:1px solid #475569; border-radius:6px; padding:5px 12px; cursor:pointer; font-weight:600; }
+  .lb-img-wrap { background:#fff; text-align:center; max-height:76vh; overflow:auto; }
+  .lb-img-wrap img { max-width:100%; height:auto; display:block; margin:0 auto; }
+  .lb-foot { padding:10px 16px; font-size:12.5px; color:#cbd5e1; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>Labeled Engineering Cutaways</h1>
+    <p>Flat-root gallery · 39 technical plates wired · Click any diagram to zoom</p>
+  </div>
+  <div class="nav-links">
+    <a href="./index.html">&larr; Academy Home</a>
+    <a href="./security-hub.html">CARVER &amp; Threats</a>
+  </div>
+</header>
+<main>
+  <div class="progress">
+    <strong>Backlog Progress:</strong>
+    <div class="bar"><div></div></div>
+    <span>39 / 268 bundled (14.6%)</span>
+  </div>
+  <div class="toolbar">
+    <input id="search" class="search" type="search" placeholder="Search equipment or components (e.g. LNG, turbine, HEPA, valve)..." aria-label="Search cutaways">
+    <div id="chips" class="chips"></div>
+  </div>
+  <div id="grid" class="grid"></div>
+</main>
+<dialog id="lightbox">
+  <div class="lb-head">
+    <strong id="lb-title"></strong>
+    <button id="lb-close" type="button">Close</button>
+  </div>
+  <div class="lb-img-wrap"><img id="lb-img" alt=""></div>
+  <div id="lb-desc" class="lb-foot"></div>
+</dialog>
+<script>
+const ITEMS = [{"title": "HV Lattice Steel Transmission Tower & Insulator", "sector": "Electric Power", "img": "cutaway-hv-transmission-tower.jpg", "desc": "OPGW, cross-arm, suspension insulator string, corona grading ring, Stockbridge damper, bundled ACSR cables, concrete piers."}, {"title": "Infrastructure Cutaway Plate #01", "sector": "Archive Batch", "img": "cutaway-archive-01.jpg", "desc": "High-resolution labeled technical cutaway diagram from earlier generation batch."}, {"title": "Railway Electro-Hydraulic Switch Point Machine", "sector": "Transportation & Maritime", "img": "cutaway-rail-switch-machine.jpg", "desc": "Cast-iron housing, electric drive motor, hydraulic pump, drive/detector rods, point blades, stock rail, mechanical locking."}, {"title": "Infrastructure Cutaway Plate #02", "sector": "Archive Batch", "img": "cutaway-archive-02.jpg", "desc": "High-resolution labeled technical cutaway diagram from earlier generation batch."}, {"title": "FCC Reactor-Regenerator Unit", "sector": "Oil & Gas / Chemical", "img": "cutaway-fcc-reactor.jpg", "desc": "Reactor vessel, riser pipe, two-stage cyclones, steam stripper, spent catalyst standpipe, regenerator, air grid, slide valve."}, {"title": "Offshore Subsea Horizontal Christmas Tree", "sector": "Oil & Gas / Chemical", "img": "cutaway-subsea-xmas-tree.jpg", "desc": "Protective steel frame, master/wing valves, subsea control module, umbilical hub, flowline jumper, choke valve, mudmat."}, {"title": "Induced-Draft Counterflow Cooling Tower", "sector": "Electric Power", "img": "cutaway-cooling-tower.jpg", "desc": "Axial exhaust fan, gearbox, drift eliminators, spray nozzles, PVC film fill, louvers, cold water basin, make-up float valve."}, {"title": "Infrastructure Cutaway Plate #03", "sector": "Archive Batch", "img": "cutaway-archive-03.jpg", "desc": "High-resolution labeled technical cutaway diagram from earlier generation batch."}, {"title": "Infrastructure Cutaway Plate #04", "sector": "Archive Batch", "img": "cutaway-archive-04.jpg", "desc": "High-resolution labeled technical cutaway diagram from earlier generation batch."}, {"title": "Activated-Sludge Aeration Basin & Diffuser Grid", "sector": "Water & Wastewater", "img": "cutaway-aeration-basin.jpg", "desc": "Influent channel, fine-bubble diffuser grid, air drop pipes, MLSS, rising oxygen plumes, DO probe, internal recycle pump."}, {"title": "Infrastructure Cutaway Plate #05", "sector": "Archive Batch", "img": "cutaway-archive-05.jpg", "desc": "High-resolution labeled technical cutaway diagram from earlier generation batch."}, {"title": "Industrial Water-Tube Steam Boiler", "sector": "Electric Power", "img": "cutaway-water-tube-boiler.jpg", "desc": "Steam drum, mud drum, generating tubes, risers/downcomers, furnace, burner, superheater coils, economizer, safety relief valve."}, {"title": "Submarine Fiber Optic Cable & Optical Repeater", "sector": "Telecom & Data Centers", "img": "cutaway-submarine-fiber-repeater.jpg", "desc": "Beryllium-copper housing, polyethylene jacket, steel armor, copper power conductor, EDFA, pump laser diodes, optical isolators."}, {"title": "Infrastructure Cutaway Plate #06", "sector": "Archive Batch", "img": "cutaway-archive-06.jpg", "desc": "High-resolution labeled technical cutaway diagram from earlier generation batch."}, {"title": "Infrastructure Cutaway Plate #07", "sector": "Archive Batch", "img": "cutaway-archive-07.jpg", "desc": "High-resolution labeled technical cutaway diagram from earlier generation batch."}, {"title": "3-Tesla MRI Superconducting Magnet & Cryostat", "sector": "Healthcare & Manufacturing", "img": "cutaway-mri-cryostat.jpg", "desc": "Superconducting coils, liquid helium cryostat (-269\u00b0C), vacuum chamber, zero-boil-off coldhead, quench vent, gradient/RF coils."}, {"title": "ILS Localizer Antenna Array & Shelter", "sector": "Transportation & Maritime", "img": "cutaway-ils-localizer.jpg", "desc": "Log-periodic dipoles, frangible towers, coaxial feeders, monitoring pickups, dual transmitters, failover unit, UPS battery bank."}, {"title": "Infrastructure Cutaway Plate #08", "sector": "Archive Batch", "img": "cutaway-archive-08.jpg", "desc": "High-resolution labeled technical cutaway diagram from earlier generation batch."}, {"title": "Water Main Gate Valve & Fire Hydrant Assembly", "sector": "Water & Wastewater", "img": "cutaway-gate-valve-hydrant.jpg", "desc": "Ductile iron body, wedge gate, valve box, cast-iron hydrant barrel, drain outlet, breakaway traffic flange, thrust/drainage bed."}, {"title": "Horizontal Three-Phase Oil/Gas/Water Separator", "sector": "Oil & Gas / Chemical", "img": "cutaway-3phase-separator.jpg", "desc": "Multiphase inlet, diverter plate, demister pad, weir plate, oil & water outlets, sand jetting nozzles, level floats, PRV."}, {"title": "Infrastructure Cutaway Plate #09", "sector": "Archive Batch", "img": "cutaway-archive-09.jpg", "desc": "High-resolution labeled technical cutaway diagram from earlier generation batch."}, {"title": "Natural Gas Mainline Ball Valve Station", "sector": "Oil & Gas / Chemical", "img": "cutaway-pipeline-ball-valve.jpg", "desc": "Forged steel body, full-bore rotating ball, spring-loaded seats, gas-over-oil actuator, ESD panel, blowdown stack, solar RTU."}, {"title": "Infrastructure Cutaway Plate #10", "sector": "Archive Batch", "img": "cutaway-archive-10.jpg", "desc": "High-resolution labeled technical cutaway diagram from earlier generation batch."}, {"title": "Infrastructure Cutaway Plate #11", "sector": "Archive Batch", "img": "cutaway-archive-11.jpg", "desc": "High-resolution labeled technical cutaway diagram from earlier generation batch."}, {"title": "Infrastructure Cutaway Plate #12", "sector": "Archive Batch", "img": "cutaway-archive-12.jpg", "desc": "High-resolution labeled technical cutaway diagram from earlier generation batch."}, {"title": "Hydroelectric Francis Turbine & Generator", "sector": "Electric Power", "img": "cutaway-francis-turbine.jpg", "desc": "Spiral case, stay vanes, wicket gates, Francis runner, draft tube, main shaft, thrust/guide bearings, synchronous generator, exciter."}, {"title": "Data Center Chilled-Water CRAH Unit", "sector": "Telecom & Data Centers", "img": "cutaway-datacenter-crah.jpg", "desc": "Return air plenum, MERV filter bank, chilled-water cooling coil, 3-way valve, EC fans, condensate pan, DDC/BMS controller."}, {"title": "Containerized Battery Energy Storage (BESS)", "sector": "Electric Power", "img": "cutaway-bess-container.jpg", "desc": "Lithium-ion battery racks, BMS, liquid cooling cold plates, HVAC, bidirectional PCS, fire suppression, deflagration vent panels."}, {"title": "Full-Containment LNG Storage Tank", "sector": "Oil & Gas / Chemical", "img": "cutaway-lng-storage-tank.jpg", "desc": "Prestressed concrete outer wall, 9% nickel steel inner tank, perlite & foamglass insulation, suspended aluminum deck, submerged cryogenic pumps."}, {"title": "HVDC Converter Station Valve Hall", "sector": "Electric Power", "img": "cutaway-hvdc-valve-hall.jpg", "desc": "Suspended thyristor/IGBT valve towers, composite insulators, deionized water cooling, AC/DC wall bushings, Faraday cage enclosure."}, {"title": "Infrastructure Cutaway Plate #13", "sector": "Archive Batch", "img": "cutaway-archive-13.jpg", "desc": "High-resolution labeled technical cutaway diagram from earlier generation batch."}, {"title": "Industrial Standby Diesel Backup Generator", "sector": "Electric Power", "img": "cutaway-diesel-generator.jpg", "desc": "Diesel engine block, pistons/crankshaft, turbocharger, fuel injection, radiator, brushless alternator, AVR, control panel, sub-base tank."}, {"title": "Infrastructure Cutaway Plate #14", "sector": "Archive Batch", "img": "cutaway-archive-14.jpg", "desc": "High-resolution labeled technical cutaway diagram from earlier generation batch."}, {"title": "Navigation Canal & Harbor Miter Lock Gate", "sector": "Transportation & Maritime", "img": "cutaway-harbor-lock-gate.jpg", "desc": "Steel miter gates, pintle hinges, hydraulic strut, rubber seals, sidewall culvert, tainter valve, floor diffuser ports."}, {"title": "Infrastructure Cutaway Plate #15", "sector": "Archive Batch", "img": "cutaway-archive-15.jpg", "desc": "High-resolution labeled technical cutaway diagram from earlier generation batch."}, {"title": "Cleanroom HEPA Terminal & Airlock System", "sector": "Healthcare & Manufacturing", "img": "cutaway-cleanroom-hepa.jpg", "desc": "Stainless plenum, gel-seal HEPA filter (99.97% @ 0.3\u00b5m), laminar diffuser, PAO port, Magnehelic gauge, interlocked airlock."}, {"title": "GIS Three-Phase Busbar & Disconnect Module", "sector": "Electric Power", "img": "cutaway-gis-busbar-module.jpg", "desc": "Aluminum pressure enclosure, SF6 chamber, epoxy spacer, conductor busbar, disconnect/earthing switches, CT core, bursting disc."}, {"title": "Reverse Osmosis (RO) Pressure Vessel", "sector": "Water & Wastewater", "img": "cutaway-ro-pressure-vessel.jpg", "desc": "FRP housing, end cap, high-pressure feed inlet, feed spacer mesh, TFC membrane, permeate carrier, collection tube, brine seal."}, {"title": "Wastewater Secondary Clarifier Tank", "sector": "Water & Wastewater", "img": "cutaway-secondary-clarifier.jpg", "desc": "Center feedwell, rotating bridge, sludge scraper, sludge hopper, RAS pipe, scum skimmer arm, V-notch weir, effluent launder."}];
+const sectors = ["All", ...new Set(ITEMS.map(i => i.sector))];
+let activeSector = "All";
+const chipsEl = document.getElementById("chips");
+const gridEl = document.getElementById("grid");
+const searchEl = document.getElementById("search");
+const lb = document.getElementById("lightbox");
+const lbTitle = document.getElementById("lb-title");
+const lbImg = document.getElementById("lb-img");
+const lbDesc = document.getElementById("lb-desc");
+document.getElementById("lb-close").onclick = () => lb.close();
+lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+
+function renderChips() {
+  chipsEl.innerHTML = "";
+  sectors.forEach(s => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip" + (s === activeSector ? " active" : "");
+    b.textContent = s;
+    b.onclick = () => { activeSector = s; renderChips(); renderGrid(); };
+    chipsEl.appendChild(b);
+  });
+}
+function renderGrid() {
+  const q = searchEl.value.trim().toLowerCase();
+  const filtered = ITEMS.filter(i =>
+    (activeSector === "All" || i.sector === activeSector) &&
+    (!q || (i.title + " " + i.sector + " " + i.desc).toLowerCase().includes(q))
+  );
+  gridEl.innerHTML = filtered.map((i, idx) => `
+    <article class="card" data-idx="${idx}">
+      <img src="./${i.img}" alt="${i.title}" loading="lazy">
+      <div class="card-body">
+        <span class="badge">${i.sector}</span>
+        <h3>${i.title}</h3>
+        <p>${i.desc}</p>
+      </div>
+    </article>
+  `).join("");
+  gridEl.querySelectorAll(".card").forEach((el, k) => {
+    el.onclick = () => {
+      const item = filtered[k];
+      lbTitle.textContent = item.title;
+      lbImg.src = "./" + item.img;
+      lbImg.alt = item.title;
+      lbDesc.textContent = item.sector + " — " + item.desc;
+      lb.showModal();
+    };
+  });
+}
+searchEl.addEventListener("input", renderGrid);
+renderChips();
+renderGrid();
+</script>
+</body>
+</html>
